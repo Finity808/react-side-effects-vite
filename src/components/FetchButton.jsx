@@ -1,9 +1,8 @@
-// Step 1: Accept `fetchJoke` as a prop
-
-const FetchButton = ({ fetchJoke }) => {
+function FetchButton({ onClick }) {
   return (
-    // Step 2: Add an onClick event that calls `fetchJoke`
-    <button className="fetch-button">Get a New Joke</button>
+    <button className="fetch-button" onClick={onClick}>
+      New Joke
+    </button>
   )
 }
 

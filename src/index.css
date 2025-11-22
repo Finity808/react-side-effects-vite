@@ -1,35 +1,186 @@
-body {
-  font-family: Arial, sans-serif;
-  text-align: center;
+/* --------------------------------------------------
+   GLOBAL — Cinematic Futuristic Retro Glow
+--------------------------------------------------- */
+body, html {
   margin: 0;
   padding: 0;
-  background-color: #f4f4f4;
+  overflow-x: hidden;
 }
 
+/* Film grain for realism */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("https://www.transparenttextures.com/patterns/noise.png");
+  opacity: 0.18;
+  mix-blend-mode: soft-light;
+  z-index: 50;
+}
+
+/* --------------------------------------------------
+   APP BACKGROUND — Futuristic Light Field
+--------------------------------------------------- */
 .app {
-  margin-top: 50px;
+  font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+  min-height: 100vh;
+  padding: 2rem;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  /* Glowing multi-layer future retro gradient */
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,230,180,0.7), transparent 60%),
+    radial-gradient(circle at 80% 80%, rgba(140,190,255,0.7), transparent 60%),
+    linear-gradient(135deg, #ededed, #c9c9c9);
+
+  position: relative;
 }
 
+/* Ambient neon fog */
+.app::before {
+  content: "";
+  position: absolute;
+  width: 180%;
+  height: 180%;
+  background: radial-gradient(circle, rgba(255,200,100,0.08), transparent 70%);
+  filter: blur(60px);
+  top: -40%;
+  left: -40%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* --------------------------------------------------
+   TITLE — Retro Serif + Neon Cinematic Glow
+--------------------------------------------------- */
+.title {
+  font-size: 3.8rem;
+  font-family: "Georgia", serif;
+  color: #2b2b2b;
+  letter-spacing: 1px;
+
+  text-shadow:
+    0px 3px 6px rgba(0,0,0,0.3),
+    0px 0px 25px rgba(255,212,120,0.6),
+    0px 0px 10px rgba(255,160,80,0.4);
+
+  margin-bottom: 2.5rem;
+  position: relative;
+  z-index: 5;
+}
+
+/* --------------------------------------------------
+   JOKE CONTAINER — 3D GLASS PANEL + CHROME EDGES
+--------------------------------------------------- */
 .joke-container {
-  font-size: 1.2em;
-  margin: 20px;
-  padding: 20px;
-  background-color: white;
-  border-radius: 10px;
-  display: inline-block;
+  background: rgba(255,255,255,0.22);
+  backdrop-filter: blur(18px) saturate(180%);
+  border-radius: 22px;
+
+  padding: 2.8rem 3.5rem;
+  max-width: 650px;
+  text-align: center;
+
+  box-shadow:
+    0 20px 40px rgba(0,0,0,0.35),
+    inset 0 0 25px rgba(255,255,255,0.5);
+
+  border: 2px solid rgba(255,255,255,0.45);
+
+  /* reflective chrome rim */
+  outline: 1px solid rgba(255,255,255,0.7);
+  outline-offset: -6px;
+
+  position: relative;
+  z-index: 5;
 }
 
+/* Glass shine animation */
+.joke-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    rgba(255,255,255,0.55) 35%,
+    transparent 70%
+  );
+  opacity: 0.15;
+  mix-blend-mode: screen;
+  animation: shine 4s infinite linear;
+}
+
+@keyframes shine {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+
+.joke {
+  font-size: 1.7rem;
+  color: #222;
+  line-height: 1.65;
+}
+
+/* Loading & error messages */
+.loading,
+.error {
+  font-size: 1.35rem;
+  font-weight: 500;
+}
+
+.error {
+  color: #b00020;
+}
+
+/* --------------------------------------------------
+   BUTTON — Neon Gold Ice Button (Futuristic + Vintage)
+--------------------------------------------------- */
 .fetch-button {
-  padding: 10px 20px;
-  font-size: 1em;
-  border: none;
-  background-color: #007bff;
-  color: white;
+  padding: 1rem 3rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+
+  /* futuristic neon gold */
+  background: linear-gradient(145deg, #ffe3a8, #ffb95a);
+  color: #2b2b2b;
+
+  box-shadow:
+    0 6px 20px rgba(0,0,0,0.3),
+    0 0 20px rgba(255,190,120,0.7),
+    inset 0 0 15px rgba(255,255,255,0.7);
+
   cursor: pointer;
-  border-radius: 5px;
-  margin-top: 20px;
+  transition: 0.25s ease;
+  font-family: "Georgia", serif;
+
+  position: relative;
+  z-index: 5;
 }
 
 .fetch-button:hover {
-  background-color: #0056b3;
+  transform: translateY(-4px) scale(1.03);
+
+  background: linear-gradient(145deg, #ffb95a, #ffe3a8);
+
+  box-shadow:
+    0 9px 28px rgba(0,0,0,0.35),
+    0 0 25px rgba(255,200,140,0.9),
+    inset 0 0 18px rgba(255,255,255,0.9);
+}
+
+.fetch-button:active {
+  transform: translateY(2px) scale(0.98);
+  box-shadow:
+    0 4px 10px rgba(0,0,0,0.25),
+    inset 0 0 10px rgba(255,255,255,0.5);
 }

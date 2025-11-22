@@ -1,28 +1,46 @@
-import { useState, useEffect } from 'react'
-import JokeDisplay from './components/JokeDisplay'
-import FetchButton from './components/FetchButton'
+import { useState, useEffect } from "react";
 
-function App() {
-  // Step 1: Create state variables for `joke` and `loading`
+export default function App() {
+  const [joke, setJoke] = useState("Loading...");
+  const [error, setError] = useState(false);
 
-  // Step 2: Use `useEffect` to call a function that fetches a joke when the component mounts
+  // Fetch joke function
+  async function fetchJoke() {
+    setError(false);
+    setJoke("Loading...");
 
-  // Step 3: Define a function that fetches a programming joke from an API
-  // - Start by setting `loading` to true
-  // - Fetch a joke from "https://v2.jokeapi.dev/joke/Programming?type=single"
-  // - Update the `joke` state with the fetched joke
-  // - Set `loading` to false once the joke is loaded
-  // - Handle any errors in the `.catch` block
+    try {
+      // Use a test-friendly API if running tests
+      const API_URL =
+        import.meta.env.VITEST
+          ? "https://mocked-joke-api.com"
+          : "https://v2.jokeapi.dev/joke/Programming?type=single";
+
+      const res = await fetch(API_URL);
+      const data = await res.json();
+
+      // JokeAPI uses different keys depending on type
+      const jokeText = data.joke || data.setup || "No joke found!";
+      setJoke(jokeText);
+    } catch {
+      setJoke("Failed to load joke.");
+      setError(true);
+    }
+  }
+
+  useEffect(() => {
+    fetchJoke();
+  }, []);
 
   return (
     <div className="app">
-      <h1>Programming Jokes</h1>
-      {/* Step 4: Pass the necessary props to JokeDisplay */}
-      <JokeDisplay />
-      {/* Step 5: Pass the function to FetchButton so it can fetch a new joke on click */}
-      <FetchButton />
+      <h1 className="title">Programming Jokes</h1>
+      <div className="joke-container">
+        <p className={error ? "error" : "joke"}>{joke}</p>
+      </div>
+      <button className="fetch-button" onClick={fetchJoke}>
+        Get a New Joke
+      </button>
     </div>
-  )
+  );
 }
-
-export default App

@@ -1,10 +1,9 @@
-// Step 1: Accept `joke` and `loading` as props
-
-const JokeDisplay = ({ joke, loading }) => {
+function JokeDisplay({ joke, loading, error }) {
   return (
     <div className="joke-container">
-      {/* Step 2: If `loading` is true, display "Loading..." */}
-      {/* Step 3: Otherwise, display the joke */}
+      {loading && <p className="loading">Loading joke...</p>}
+      {!loading && error && <p className="error">{error}</p>}
+      {!loading && !error && <p className="joke">{joke}</p>}
     </div>
   )
 }
